@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FileSure | Company Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="navbar">
+  <a class="brand" href="#">
+    <span class="logo">F</span>
+    <span>FileSure<small>COMPANY INTELLIGENCE</small></span>
+  </a>
+  <div class="nav-right">
+    <span class="sample">● FICTIONAL SAMPLE DATA</span>
+    <button id="themeBtn" class="theme-btn">🌙 Dark mode</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <span class="eyebrow">COMPANY STORY · PRIVATE LIMITED</span>
+    <h1 id="companyName"></h1>
+    <p>A simple and clear story of the company's financial journey, filings and important events.</p>
+    <div class="hero-meta">
+      <span>◷ 2016–2025</span>
+      <span>▤ 19 supplied records</span>
+      <span>◎ India</span>
+    </div>
+  </section>
+
+  <section class="notice">
+    <b>ⓘ About this data</b>
+    <p>This demonstration uses fictional records supplied for the assignment.
+    Figures are shown as filed. Potential inconsistencies are highlighted.</p>
+  </section>
+
+  <section class="section-heading">
+    <div>
+      <span class="eyebrow">AT A GLANCE</span>
+      <h2>The company, in a minute</h2>
+    </div>
+    <span class="muted">Based on available filings</span>
+  </section>
+
+  <section class="metrics" id="metrics"></section>
+
+  <section class="panel">
+    <span class="eyebrow">THE BIG PICTURE</span>
+    <h2>What happened over time?</h2>
+    <p id="companyStory"></p>
+    <div class="story-cards" id="storyCards"></div>
+  </section>
+
+  <section class="section-heading">
+    <div>
+      <span class="eyebrow">FINANCIAL JOURNEY</span>
+      <h2>Revenue and profit by year</h2>
+    </div>
+    <span class="muted">Values in ₹ lakh</span>
+  </section>
+
+  <section class="panel">
+    <div class="chart-heading">
+      <h3>Annual financial performance</h3>
+      <div class="legend">
+        <span><i class="purple-dot"></i>Revenue</span>
+        <span><i class="green-dot"></i>Profit</span>
+      </div>
+    </div>
+    <div class="chart-container">
+      <canvas id="financeChart"></canvas>
+    </div>
+    <p class="muted">
+      Values originally supplied in rupees and crores are converted to lakh.
+      FY 2023–24 is flagged for verification.
+    </p>
+  </section>
+
+  <section class="section-heading">
+    <div>
+      <span class="eyebrow">YEAR BY YEAR</span>
+      <h2>Explore company timeline</h2>
+    </div>
+    <span class="muted">Click a year to explore</span>
+  </section>
+
+  <section class="panel">
+    <div class="timeline" id="timeline"></div>
+    <div class="year-detail" id="yearDetail"></div>
+  </section>
+
+  <section class="section-heading">
+    <div>
+      <span class="eyebrow">COMPANY ACTIVITY</span>
+      <h2>Important company events</h2>
+    </div>
+  </section>
+
+  <section class="events" id="events"></section>
+
+  <section class="section-heading">
+    <div>
+      <span class="eyebrow">RECORD QUALITY</span>
+      <h2>Things worth checking</h2>
+    </div>
+    <span class="warning-count" id="warningCount"></span>
+  </section>
+
+  <section class="warnings" id="warnings"></section>
+
+  <section class="section-heading">
+    <div>
+      <span class="eyebrow">SOURCE RECORDS</span>
+      <h2>Filing register</h2>
+    </div>
+    <span class="muted">Search and filter records</span>
+  </section>
+
+  <section class="panel register">
+    <div class="filters">
+      <input id="searchInput" type="search"
+        placeholder="Search ID, person, filing type...">
+
+      <select id="typeFilter">
+        <option value="all">All filing types</option>
+      </select>
+
+      <select id="yearFilter">
+        <option value="all">All years</option>
+      </select>
+
+      <button class="secondary-btn" id="resetBtn">Reset</button>
+      <button class="primary-btn" id="exportBtn">↓ Export CSV</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>FILING ID</th>
+            <th>TYPE</th>
+            <th>FILED ON</th>
+            <th>FINANCIAL YEAR</th>
+            <th>KEY DETAILS</th>
+          </tr>
+        </thead>
+        <tbody id="filingTable"></tbody>
+      </table>
+    </div>
+
+    <p id="emptyMessage" hidden>No matching records found.</p>
+    <div class="table-footer" id="resultCount"></div>
+  </section>
+
+  <footer>
+    <span class="footer-logo">F</span>
+    FileSure · Company Story Demo
+    <span class="footer-right">Making complex filings easier to understand.</span>
+  </footer>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
